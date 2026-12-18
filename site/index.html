@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavana Technologies — Apps & Business Automation</title>
+<meta name="description" content="Lavana Technologies builds custom apps and business automation solutions for companies across education, infrastructure, real estate, healthcare, manufacturing and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0F14; --ink-2:#121821; --line:#1F2833;
+    --paper:#F4F1EA; --muted:#9AA4B2; --accent:#2EE6A8; --accent-2:#FFB547;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;letter-spacing:.01em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#1BA3E6);display:grid;place-items:center;color:var(--ink);font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600}
+  .logo small{display:block;font-size:.62rem;letter-spacing:.2em;color:var(--muted);font-weight:600}
+  .nav-links{display:flex;gap:32px;font-size:.94rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--paper)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.94rem;transition:transform .2s,background .2s}
+  .btn-primary{background:var(--accent);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-2px);background:#5CF0BE}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .menu-btn{display:none;background:none;border:0;color:var(--paper);font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:96px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:640px;height:640px;background:radial-gradient(circle,rgba(46,230,168,.16),transparent 65%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .flow{background:var(--ink-2);border:1px solid var(--line);border-radius:24px;padding:22px}
+  .flow-head{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:10px}
+  .flow-head .live{color:var(--accent)}
+  .flow-head .live::before{content:"●";margin-right:6px;animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .flow svg{width:100%;height:auto;display:block}
+  .node rect{fill:#0F141B;stroke:var(--line)}
+  .node text{fill:var(--paper);font:600 12px 'Manrope',sans-serif}
+  .node .sub{fill:var(--muted);font-weight:500;font-size:10px}
+  .path{stroke:#2A3542;stroke-width:1.5;fill:none}
+  .dot{fill:var(--accent)}
+
+  /* STRIP */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap}
+  .strip-track{display:inline-flex;gap:48px;animation:scroll 32s linear infinite;color:var(--muted);font-size:.95rem}
+  .strip-track span::before{content:"✦";color:var(--accent);margin-right:48px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:104px 0}
+  .sec-head{max-width:680px;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(2rem,4vw,3rem);margin-top:12px}
+  .sec-head p{color:var(--muted);margin-top:16px;font-size:1.06rem}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .25s,transform .25s}
+  .card:hover{border-color:rgba(46,230,168,.5);transform:translateY(-4px)}
+  .icon{width:46px;height:46px;border-radius:12px;background:rgba(46,230,168,.1);display:grid;place-items:center;margin-bottom:22px}
+  .icon svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8}
+  .card h3{font-size:1.35rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.96rem}
+  .card ul{list-style:none;margin-top:16px;font-size:.88rem;color:#C9D1DB}
+  .card li{padding:5px 0;border-top:1px dashed var(--line)}
+
+  /* INDUSTRIES */
+  .light{background:var(--paper);color:var(--ink)}
+  .light .sec-head p{color:#4A5260}
+  .light .eyebrow{color:#0E9E6E}
+  .ind-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #D9D3C7;border-left:1px solid #D9D3C7}
+  .ind{padding:32px 28px;border-right:1px solid #D9D3C7;border-bottom:1px solid #D9D3C7;transition:background .2s}
+  .ind:hover{background:#ECE7DC}
+  .ind .num{font-family:'Fraunces',serif;color:#0E9E6E;font-size:.95rem}
+  .ind h3{font-size:1.4rem;margin:8px 0}
+  .ind p{color:#4A5260;font-size:.94rem}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{padding-top:28px;border-top:2px solid var(--line);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-14px;left:0;background:var(--ink);padding-right:10px;font-family:'Fraunces',serif;color:var(--accent);font-size:1.1rem}
+  .step h3{font-size:1.25rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.94rem}
+
+  /* WHY */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .why-list{display:grid;gap:18px}
+  .why-item{display:flex;gap:18px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2)}
+  .why-item .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+  .why-item h3{font-family:'Manrope',sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:4px}
+  .why-item p{color:var(--muted);font-size:.92rem}
+  .quote{font-family:'Fraunces',serif;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.25}
+  .quote em{color:var(--accent)}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(160deg,#0F1A17,var(--ink) 60%);border:1px solid var(--line);border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .contact h2{font-size:clamp(2rem,4vw,3rem);margin:12px 0 16px}
+  .contact p{color:var(--muted)}
+  .contact-meta{margin-top:28px;display:grid;gap:10px;font-size:.96rem}
+  .contact-meta a{color:var(--accent)}
+  form{display:grid;gap:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  input,select,textarea{width:100%;padding:14px 16px;background:#0D1218;border:1px solid var(--line);border-radius:12px;color:var(--paper);font:inherit;font-size:.95rem}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{min-height:120px;resize:vertical}
+  form .btn{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .proj{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--ink-2);display:flex;flex-direction:column}
+  .proj-top{height:150px;display:grid;place-items:center;font-size:3rem}
+  .proj-body{padding:26px}
+  .proj .tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
+  .proj h3{font-size:1.35rem;margin:8px 0 10px}
+  .proj p{color:var(--muted);font-size:.94rem}
+  .proj ul{list-style:none;margin-top:14px;font-size:.88rem;color:#C9D1DB}
+  .proj li{padding:5px 0;border-top:1px dashed var(--line)}
+  @media (max-width:900px){.proj-grid{grid-template-columns:1fr}}
+  footer{border-top:1px solid var(--line);padding:40px 0;margin-top:104px;color:var(--muted);font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid,.why,.contact{grid-template-columns:1fr}
+    .services,.ind-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+    .nav-links,.nav .btn{display:none}
+    .menu-btn{display:block}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--ink);padding:24px;border-bottom:1px solid var(--line);gap:18px}
+    .contact{padding:32px 24px}
+  }
+  @media (max-width:600px){
+    .services,.ind-grid,.steps,.row{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .hero{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">L</span>
+      <span>Lavana<small>TECHNOLOGIES</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#industries">Industries</a>
+      <a href="#process">How we work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Start a project</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Apps · Automation · AI</span>
+        <h1>Software that runs <em>your business</em>, so you don't have to.</h1>
+        <p class="lead">Lavana Technologies builds custom apps and automation systems that replace spreadsheets, paperwork and manual follow-ups, for companies in every industry.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Book a free consultation →</a>
+          <a href="#services" class="btn btn-ghost">What we build</a>
+        </div>
+      </div>
+
+      <div class="flow" aria-hidden="true">
+        <div class="flow-head"><span>workflow · order-to-invoice</span><span class="live">running</span></div>
+        <svg viewBox="0 0 360 300">
+          <path id="p1" class="path" d="M90 50 H270"/>
+          <path id="p2" class="path" d="M270 72 V128"/>
+          <path id="p3" class="path" d="M270 150 H90"/>
+          <path id="p4" class="path" d="M90 172 V228"/>
+          <path id="p5" class="path" d="M90 250 H270"/>
+          <g class="node"><rect x="20" y="28" width="140" height="44" rx="10"/><text x="34" y="48">New order</text><text class="sub" x="34" y="62">WhatsApp / web form</text></g>
+          <g class="node"><rect x="200" y="28" width="140" height="44" rx="10"/><text x="214" y="48">Validate</text><text class="sub" x="214" y="62">stock & credit check</text></g>
+          <g class="node"><rect x="200" y="128" width="140" height="44" rx="10"/><text x="214" y="148">Approve</text><text class="sub" x="214" y="162">manager, one tap</text></g>
+          <g class="node"><rect x="20" y="128" width="140" height="44" rx="10"/><text x="34" y="148">Dispatch</text><text class="sub" x="34" y="162">driver + challan</text></g>
+          <g class="node"><rect x="20" y="228" width="140" height="44" rx="10"/><text x="34" y="248">Invoice</text><text class="sub" x="34" y="262">GST-ready, auto-sent</text></g>
+          <g class="node"><rect x="200" y="228" width="140" height="44" rx="10" style="stroke:#2EE6A8"/><text x="214" y="248">Dashboard</text><text class="sub" x="214" y="262">live for the owner</text></g>
+          <circle r="4" class="dot"><animateMotion dur="6s" repeatCount="indefinite" path="M90 50 H270 V150 H90 V250 H270"/></circle>
+          <circle r="4" class="dot" opacity=".5"><animateMotion dur="6s" begin="3s" repeatCount="indefinite" path="M90 50 H270 V150 H90 V250 H270"/></circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-track">
+      <span>Mobile apps</span><span>Web apps</span><span>Workflow automation</span><span>CRM & ERP</span><span>AI assistants</span><span>Dashboards</span><span>WhatsApp integrations</span><span>Document automation</span>
+      <span>Mobile apps</span><span>Web apps</span><span>Workflow automation</span><span>CRM & ERP</span><span>AI assistants</span><span>Dashboards</span><span>WhatsApp integrations</span><span>Document automation</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">What we build</span>
+        <h2>From one painful process to a fully digital operation.</h2>
+        <p>We start where it hurts most, then build systems that grow with you.</p>
+      </div>
+      <div class="services">
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Custom Apps</h3>
+          <p>Android, iOS and web apps designed around how your team and customers actually work.</p>
+          <ul><li>Customer & partner apps</li><li>Field staff apps</li><li>Internal portals</li></ul>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div>
+          <h3>Business Automation</h3>
+          <p>Remove repetitive work: approvals, reminders, data entry, reports and follow-ups that run themselves.</p>
+          <ul><li>Approval workflows</li><li>Auto reports & alerts</li><li>Billing & collections</li></ul>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+          <h3>AI Solutions</h3>
+          <p>Practical AI that answers customer queries, reads documents and helps your team decide faster.</p>
+          <ul><li>AI chat assistants</li><li>Document reading & extraction</li><li>Smart insights</li></ul>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+          <h3>CRM & ERP Systems</h3>
+          <p>Custom-fit systems for sales, inventory, purchase, HR and accounts, without paying for features you never use.</p>
+          <ul><li>Lead & sales tracking</li><li>Inventory & purchase</li><li>HR & payroll</li></ul>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Dashboards & Analytics</h3>
+          <p>See your whole business on one screen. Live numbers, not month-end surprises.</p>
+          <ul><li>Owner dashboards</li><li>Site & branch MIS</li><li>KPI tracking</li></ul>
+        </div>
+        <div class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>
+          <h3>Integrations</h3>
+          <p>Connect the tools you already use so data flows without copy-paste.</p>
+          <ul><li>WhatsApp & SMS</li><li>Tally, Zoho & payment gateways</li><li>Google Workspace</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Projects</span>
+        <h2>Work in action.</h2>
+        <p>Systems we've built for real operations, used every day.</p>
+      </div>
+      <div class="proj-grid">
+        <div class="proj reveal">
+          <div class="proj-top" style="background:linear-gradient(135deg,#123B2F,#0F141B)">🎓</div>
+          <div class="proj-body">
+            <span class="tag">Education</span>
+            <h3>School Management App</h3>
+            <p>A complete digital system for a preschool and K-12 school, connecting management, teachers and parents.</p>
+            <ul><li>Parent app with daily updates & photos</li><li>Progress reports & attendance</li><li>Fee collection & reminders</li></ul>
+          </div>
+        </div>
+        <div class="proj reveal">
+          <div class="proj-top" style="background:linear-gradient(135deg,#3B2A12,#0F141B)">🏭</div>
+          <div class="proj-body">
+            <span class="tag">Manufacturing</span>
+            <h3>Manufacturing Plant Automation</h3>
+            <p>End-to-end digital operations for a manufacturing plant, from raw material to dispatch.</p>
+            <ul><li>Production & inventory tracking</li><li>Purchase orders & dispatch records</li><li>Live owner dashboard</li></ul>
+          </div>
+        </div>
+        <div class="proj reveal">
+          <div class="proj-top" style="background:linear-gradient(135deg,#2A1640,#0F141B)">📱</div>
+          <div class="proj-body">
+            <span class="tag">Marketing</span>
+            <h3>Social Media Automation</h3>
+            <p>A content system that plans, creates and schedules posts across brand accounts.</p>
+            <ul><li>Content calendar & planning</li><li>AI-assisted captions & creatives</li><li>Scheduled posting & insights</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries" class="light">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Industries</span>
+        <h2>Built by operators, for operators.</h2>
+        <p>Our team comes from running real businesses in education, mining, infrastructure, real estate and healthcare, so we understand the work behind the software.</p>
+      </div>
+      <div class="ind-grid reveal">
+        <div class="ind"><span class="num">01</span><h3>Education</h3><p>Admissions, fee collection, parent communication, attendance and progress reports.</p></div>
+        <div class="ind"><span class="num">02</span><h3>Mining & Infrastructure</h3><p>Dispatch tracking, weighbridge records, royalty and compliance, site MIS.</p></div>
+        <div class="ind"><span class="num">03</span><h3>Real Estate</h3><p>Lead management, inventory, booking, payment schedules and customer portals.</p></div>
+        <div class="ind"><span class="num">04</span><h3>Healthcare & Clinics</h3><p>Appointments, patient records, reminders and consent forms.</p></div>
+        <div class="ind"><span class="num">05</span><h3>Manufacturing</h3><p>Production planning, purchase orders, inventory and quality checks.</p></div>
+        <div class="ind"><span class="num">06</span><h3>Retail & Services</h3><p>Ordering, loyalty, billing and staff management across locations.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">How we work</span>
+        <h2>Live in weeks, not months.</h2>
+        <p>Small working releases, real feedback, steady improvement.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Discover</h3><p>We sit with your team, map the process and find where time and money leak.</p></div>
+        <div class="step reveal"><h3>Design</h3><p>Clickable screens and a clear plan, fixed scope and timeline, before any code.</p></div>
+        <div class="step reveal"><h3>Build</h3><p>Weekly demos. You see progress and steer it as we go.</p></div>
+        <div class="step reveal"><h3>Launch & Support</h3><p>Training, go-live and ongoing support as your business changes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="wrap why">
+      <div class="reveal">
+        <span class="eyebrow">Why Lavana</span>
+        <p class="quote" style="margin-top:18px">We don't sell software. We sell <em>hours back</em> in your week.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal"><span class="tick">✓</span><div><h3>Business-first thinking</h3><p>We measure success by time saved and revenue gained, not lines of code.</p></div></div>
+        <div class="why-item reveal"><span class="tick">✓</span><div><h3>You own everything</h3><p>Your code, your data, your system. No lock-in.</p></div></div>
+        <div class="why-item reveal"><span class="tick">✓</span><div><h3>Simple for your team</h3><p>Built for people who aren't technical. If your staff can use WhatsApp, they can use our apps.</p></div></div>
+        <div class="why-item reveal"><span class="tick">✓</span><div><h3>Transparent pricing</h3><p>Fixed quotes for defined scope. No surprise bills.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <span class="eyebrow">Let's talk</span>
+          <h2>Tell us what's slowing you down.</h2>
+          <p>A free 30-minute consultation. We'll tell you honestly what can be automated, what it would cost, and whether it's worth it.</p>
+          <div class="contact-meta">
+            <div>✉ <a href="mailto:Shubham@lavanatech.com">Shubham@lavanatech.com</a></div>
+            <div>📞 <a href="tel:+919875799037">+91 98757 99037</a> · <a href="https://wa.me/919875799037">WhatsApp</a></div>
+            <div>📍 FF-104, Benison Complex, OP Road, Vadodara – 390007</div>
+          </div>
+        </div>
+        <form id="contactForm">
+          <div class="row">
+            <input name="name" placeholder="Your name" required>
+            <input name="company" placeholder="Company">
+          </div>
+          <div class="row">
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="phone" type="tel" placeholder="Phone">
+          </div>
+          <select name="need">
+            <option>I need a custom app</option>
+            <option>I want to automate a process</option>
+            <option>CRM / ERP system</option>
+            <option>AI solution</option>
+            <option>Not sure yet, let's discuss</option>
+          </select>
+          <textarea name="message" placeholder="Briefly describe your business and the problem"></textarea>
+          <button type="submit" class="btn btn-primary">Send enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#" class="logo"><span class="logo-mark">L</span><span>Lavana<small>TECHNOLOGIES</small></span></a>
+    <span>© 2026 Lavana Technologies. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Close mobile menu on link click
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+  // Contact form → opens email app with details filled in
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nNeed: ${f.get('need')}\n\n${f.get('message')}`;
+    location.href = `mailto:Shubham@lavanatech.com?subject=${encodeURIComponent('Enquiry: ' + f.get('need'))}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
